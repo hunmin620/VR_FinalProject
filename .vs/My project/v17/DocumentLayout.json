@@ -3,11 +3,15 @@
   "WorkspaceRootPath": "C:\\Users\\User\\Desktop\\My project\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|c:\\users\\user\\desktop\\my project\\assets\\scripts\\escapestopwatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\escapestopwatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|c:\\users\\user\\desktop\\my project\\assets\\scripts\\lobbystart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\lobbystart.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|c:\\users\\user\\desktop\\my project\\assets\\scripts\\showfailimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|C:\\Users\\User\\Desktop\\My project\\assets\\scripts\\showfailimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{32C3BDE6-E125-3128-82C1-25D0441455A3}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\showfailimage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -27,6 +31,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "EscapeStopwatch.cs",
+              "DocumentMoniker": "C:\\Users\\User\\Desktop\\My project\\Assets\\Scripts\\EscapeStopwatch.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\EscapeStopwatch.cs",
+              "ToolTip": "C:\\Users\\User\\Desktop\\My project\\Assets\\Scripts\\EscapeStopwatch.cs",
+              "RelativeToolTip": "Assets\\Scripts\\EscapeStopwatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T06:33:28.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "LobbyStart.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\My project\\Assets\\Scripts\\LobbyStart.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\LobbyStart.cs",
@@ -39,7 +56,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ShowFailImage.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\My project\\Assets\\Scripts\\ShowFailImage.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ShowFailImage.cs",
@@ -47,12 +64,11 @@
               "RelativeToolTip": "Assets\\Scripts\\ShowFailImage.cs",
               "ViewState": "AgIAAC4AAAAAAAAAAAAYwEMAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T11:26:38.196Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-05T11:26:38.196Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "OnTilePostProcessFeature.cs",
               "DocumentMoniker": "C:\\Users\\User\\Desktop\\My project\\Library\\PackageCache\\com.unity.render-pipelines.universal@de1a320b3ed3\\Runtime\\RendererFeatures\\OnTilePostProcessFeature.cs",
               "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.render-pipelines.universal@de1a320b3ed3\\Runtime\\RendererFeatures\\OnTilePostProcessFeature.cs",
