@@ -46,14 +46,14 @@ namespace DisasterSim.Module2
             if (panelRoot != null) panelRoot.SetActive(false);
         }
 
-        public void Show(bool success, IList<ChecklistItem> items, string reason, string tip, float elapsedSeconds)
+        public void Show(bool success, IList<ChecklistItem> items, string reason, string tip, float elapsedSeconds, string failTitle = "탈출 실패")
         {
             if (hideOnShow != null)
                 foreach (var go in hideOnShow) if (go != null) go.SetActive(false);
 
             if (titleText != null)
             {
-                titleText.text = success ? "대피 성공" : "탈출 실패";
+                titleText.text = success ? "대피 성공" : failTitle;
                 titleText.color = success ? new Color32(0x86, 0xE4, 0xAE, 0xFF) : new Color32(0xFF, 0xA4, 0x94, 0xFF);
             }
 

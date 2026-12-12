@@ -115,7 +115,8 @@ namespace DisasterSim.Module2
             if (!WasProtected)
             {
                 Finish("진동 중 책상 아래에서 몸을 낮춰 머리를 보호하지 않아 낙하물에 부상을 입음",
-                       "진동이 느껴지면 튼튼한 책상 아래로 들어가 몸을 낮추고 머리를 보호하세요.");
+                       "진동이 느껴지면 튼튼한 책상 아래로 들어가 몸을 낮추고 머리를 보호하세요.",
+                       "대피 실패");
                 return;
             }
 
@@ -142,7 +143,7 @@ namespace DisasterSim.Module2
 
         const string DoorTip = "흔들림이 잠시 멈췄을 때 바로 문을 열어 출구를 확보하세요.";
 
-        void Finish(string reason, string tip)
+        void Finish(string reason, string tip, string failTitle = "탈출 실패")
         {
             if (CurrentPhase == Phase.Finished) return;
             CurrentPhase = Phase.Finished;
@@ -158,7 +159,7 @@ namespace DisasterSim.Module2
             };
 
             if (resultPanel != null)
-                resultPanel.Show(false, items, reason, tip, timer != null ? timer.Elapsed : 0f);
+                resultPanel.Show(false, items, reason, tip, timer != null ? timer.Elapsed : 0f, failTitle);
         }
 
         static IEnumerator FadeOut(AudioSource src, float seconds)
