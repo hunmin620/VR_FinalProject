@@ -151,10 +151,10 @@ namespace DisasterSim.Module2
             float ratio = shakeDuration > 0f ? requiredShelterRatio * shakeDuration : 0f;
             var items = new List<ScenarioResultPanel.ChecklistItem>
             {
-                new ScenarioResultPanel.ChecklistItem("지진 경보 인지 후 책상 아래로 대피", everSheltered),
-                new ScenarioResultPanel.ChecklistItem("몸을 낮춰 머리 보호 (웅크림 자동 체크)", crouchedTime >= ratio),
+                new ScenarioResultPanel.ChecklistItem("책상 아래로 대피", everSheltered),
+                new ScenarioResultPanel.ChecklistItem("몸을 낮춰 머리 보호", crouchedTime >= ratio),
                 new ScenarioResultPanel.ChecklistItem("진동이 멈출 때까지 대피 자세 유지", WasProtected),
-                new ScenarioResultPanel.ChecklistItem("흔들림이 멈추면 즉시 문을 열어 출구 확보", false),
+                new ScenarioResultPanel.ChecklistItem("진동 후 출구 확보", false),
             };
 
             if (resultPanel != null)

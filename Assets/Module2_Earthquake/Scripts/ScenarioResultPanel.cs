@@ -37,8 +37,8 @@ namespace DisasterSim.Module2
         [Tooltip("[다음 재난으로] 버튼이 불러올 씬 이름")]
         public string nextSceneName = "Lobby";
 
-        const string PassColor = "#2E9E4F";
-        const string FailColor = "#D23B3B";
+        const string PassColor = "#86E4AE";
+        const string FailColor = "#FFA494";
 
         void Awake()
         {
@@ -52,8 +52,8 @@ namespace DisasterSim.Module2
 
             if (titleText != null)
             {
-                titleText.text = success ? "성공" : "실패";
-                titleText.color = success ? new Color32(0x2E, 0x9E, 0x4F, 0xFF) : new Color32(0xD2, 0x3B, 0x3B, 0xFF);
+                titleText.text = success ? "대피 성공" : "탈출 실패";
+                titleText.color = success ? new Color32(0x86, 0xE4, 0xAE, 0xFF) : new Color32(0xFF, 0xA4, 0x94, 0xFF);
             }
 
             if (checklistText != null)
@@ -61,7 +61,7 @@ namespace DisasterSim.Module2
                 var sb = new StringBuilder();
                 foreach (var item in items)
                 {
-                    sb.Append(item.passed ? $"<color={PassColor}><b>O</b></color>  " : $"<color={FailColor}><b>X</b></color>  ");
+                    sb.Append(item.passed ? $"<color={PassColor}><b>완료</b></color>  " : $"<color={FailColor}><b>미완료</b></color>  ");
                     sb.AppendLine(item.label);
                 }
                 checklistText.text = sb.ToString().TrimEnd();
@@ -72,7 +72,7 @@ namespace DisasterSim.Module2
                 string label = success ? "결과" : "실패 원인";
                 reasonText.text = string.IsNullOrEmpty(tip)
                     ? $"<b>{label}:</b> {reason}"
-                    : $"<b>{label}:</b> {reason}\n<size=80%>TIP: {tip}</size>";
+                    : $"<b>{label}:</b> {reason}\n<size=90%>다음 시도: {tip}</size>";
             }
 
             if (timeText != null) timeText.text = "소요 시간 " + ScenarioTimer.Format(elapsedSeconds);
