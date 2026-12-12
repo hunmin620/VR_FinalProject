@@ -3,6 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering.Universal;
 
 namespace DisasterSim.Module2
 {
@@ -84,21 +85,47 @@ namespace DisasterSim.Module2
         void PlaceInFrontOfHead()
         {
             if (panelRoot == null || head == null) return;
-            if (baseScale == Vector3.zero) baseScale = panelRoot.transform.localScale;
 
             Vector3 forward = Vector3.ProjectOnPlane(head.forward, Vector3.up).normalized;
             if (forward == Vector3.zero) forward = Vector3.forward;
 
-            // 문·벽이 가까이 있으면 그 앞쪽에 띄우고, 보이는 크기가 같도록 축소
-            float distance = spawnDistance;
-            if (Physics.Raycast(head.position, forward, out RaycastHit hit, spawnDistance, ~0, QueryTriggerInteraction.Ignore))
-                distance = Mathf.Max(0.4f, hit.distance - 0.1f);
+            panelRoot.transform.SetPositionAndRotation(head.position + forward * spawnDistance, Quaternion.LookRotation(forward));
+            if (resultCamera || !head.TryGetComponent(out viewCamera)) return;
+            var stack = viewCamera.GetUniversalAdditionalCameraData().cameraStack;
+            if (stack == null) return;
 
-            panelRoot.transform.SetPositionAndRotation(head.position + forward * distance, Quaternion.LookRotation(forward));
-            panelRoot.transform.localScale = baseScale * (distance / spawnDistance);
+            int uiLayer = panelRoot.layer;
+            foreach (var graphic in panelRoot.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
+                graphic.gameObject.layer = uiLayer;
+
+            var cameraObject = new GameObject("Module 2 Result Camera");
+            cameraObject.transform.SetParent(head, false);
+            resultCamera = cameraObject.AddComponent<Camera>();
+            resultCamera.CopyFrom(viewCamera);
+            resultCamera.cullingMask = 1 << uiLayer;
+            resultCamera.useOcclusionCulling = false;
+            var overlay = resultCamera.GetUniversalAdditionalCameraData();
+            overlay.renderType = CameraRenderType.Overlay;
+            originalMask = viewCamera.cullingMask;
+            viewCamera.cullingMask &= ~resultCamera.cullingMask;
+            stack.Add(resultCamera);
         }
 
-        Vector3 baseScale;
+        Camera viewCamera;
+        Camera resultCamera;
+        int originalMask;
+
+        void OnDisable()
+        {
+            if (!resultCamera) return;
+            if (viewCamera)
+            {
+                viewCamera.GetUniversalAdditionalCameraData().cameraStack?.Remove(resultCamera);
+                viewCamera.cullingMask = originalMask;
+            }
+            Destroy(resultCamera.gameObject);
+            resultCamera = null;
+        }
 
         public void OnClickRetry() => SceneManager.LoadScene(SceneManager.GetActiveScene().name);
 
