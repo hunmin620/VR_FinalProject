@@ -1,8 +1,10 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering.Universal;
 using System.Collections.Generic;
 using UnityEngine.UI;
 
@@ -72,6 +74,38 @@ namespace VRTraining.Module3.EditorTools
             if (!ok) throw new InvalidOperationException(name+" / "+g.State);
             Debug.Log("M3_TEST OK | "+name);
         }
+
+        static void VerifyRig(TrainingPlayer p, TrainingPanel ui)
+        {
+            var rig=p.rig.GetComponent<OVRCameraRig>();
+            var block=p.rig.GetComponent<Meta.XR.BuildingBlocks.BuildingBlock>();
+            var manager=p.rig.GetComponent<OVRManager>();
+            Check(block && block.BlockId=="e47682b9-c270-40b1-b16d-90b627a5ce1b" &&
+                rig && rig.isActiveAndEnabled && manager && manager.isActiveAndEnabled &&
+                UnityEngine.Object.FindObjectsByType<OVRCameraRig>(FindObjectsSortMode.None).Length==1 &&
+                UnityEngine.Object.FindObjectsByType<OVRManager>(FindObjectsSortMode.None).Length==1,
+                "one Meta Camera Rig Building Block and manager");
+            Check(new SerializedObject(manager).FindProperty("_trackingOriginType").intValue==(int)OVRManager.TrackingOrigin.FloorLevel &&
+                p.rig.position==new Vector3(0,0,-2.96f) && rig.trackingSpace==p.space &&
+                rig.centerEyeAnchor==p.eye && !rig.usePerEyeCameras && !rig.disableEyeAnchorCameras,
+                "floor, spawn, tracking space and center eye");
+            var c=p.eye.GetComponent<Camera>();
+            var data=c.GetComponent<UniversalAdditionalCameraData>();
+            Check(Camera.main==c && Camera.allCamerasCount==1 && c.isActiveAndEnabled &&
+                c.stereoTargetEye==StereoTargetEyeMask.Both && c.targetDisplay==0 && !c.targetTexture &&
+                c.cullingMask!=0 && data.allowXRRendering && data.renderType==CameraRenderType.Base,
+                "one active camera, both eyes, URP XR output enabled");
+            Check(p.eye.GetComponent<AudioListener>().isActiveAndEnabled &&
+                UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Count(x=>x.enabled)==1,
+                "one active eye audio listener");
+            Check(rig.leftControllerAnchor && rig.rightControllerAnchor && p.palms.Length==2 && p.beams.Length==2 &&
+                p.palms.All(x=>x) && p.beams.All(x=>x),"controller anchors, grips and rays");
+            Check(ui.eye==p.eye && ui.hud.parent==p.eye && ui.report.parent==p.eye &&
+                ui.flash.transform.IsChildOf(p.eye) && !ui.flash.gameObject.activeSelf &&
+                p.eye.GetComponentsInChildren<Canvas>(true).Count(x=>x.worldCamera==c)==3,
+                "HUD, report and feedback bound to center eye");
+        }
+
         static void Capture(string name)
         {
             string path="Temp/Module3Review/";
@@ -89,6 +123,16 @@ namespace VRTraining.Module3.EditorTools
                 snap.ReadPixels(new Rect(0,0,1280,720),0,0);
                 snap.Apply();
                 File.WriteAllBytes(path+name+".png",snap.EncodeToPNG());
+                // 중앙 영역에 실제 명암 차이가 있는지 확인한다. 상단 HUD는 제외한다.
+                float min=1, max=0;
+                for (int y=120;y<540;y+=16)
+                for (int x=240;x<1040;x+=16)
+                {
+                    float value=snap.GetPixel(x,y).grayscale;
+                    min=Mathf.Min(min,value);
+                    max=Mathf.Max(max,value);
+                }
+                Check(max-min>.08f,name+" center view has visible contrast");
             }
             finally
             {
@@ -114,6 +158,7 @@ namespace VRTraining.Module3.EditorTools
             var ui=g.ui;
             var fx=g.incident;
             home=g.stick.position; phone=g.receiver.position; end=fx.cableEnd.position; spawn=p.rig.position;
+            VerifyRig(p,ui);
             Check(p.Desktop && g.State==Stage.PowerOn && g.Elapsed>0 && fx.sparks.isPlaying,"start, no self collision");
             Check(g.workerParts.Length>12 && fx.current.clip && fx.call && fx.shock && fx.trip,"body and audio links");
             Check(!g.HandContact(end+Vector3.up*.35f),"near miss");

@@ -208,25 +208,15 @@ namespace VRTraining.Module3.EditorTools
         }
         static void Rig()
         {
-            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Packages/com.meta.xr.sdk.core/Prefabs/OVRCameraRig.prefab");
+            var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(Root+"Prefabs/[BuildingBlock] Camera Rig.prefab");
+            if (!prefab || !prefab.GetComponent<Meta.XR.BuildingBlocks.BuildingBlock>())
+                throw new InvalidOperationException("Module 3 Camera Rig Building Block is missing.");
             var rig=((GameObject)PrefabUtility.InstantiatePrefab(prefab)).transform;
             player.rig=rig;
             rig.position=V(0,0,-2.96f);
-            var settings=new SerializedObject(rig.GetComponent<OVRManager>());
-            settings.FindProperty("_trackingOriginType").intValue=(int)OVRManager.TrackingOrigin.FloorLevel;
-            settings.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.RecordPrefabInstancePropertyModifications(rig);
             player.space=rig.Find("TrackingSpace");
             player.eye=ui.eye=player.space.Find("CenterEyeAnchor");
-            Camera camera=player.eye.GetComponent<Camera>();
-            camera.nearClipPlane=.035f; camera.farClipPlane=35; camera.fieldOfView=68;
-            camera.clearFlags=CameraClearFlags.SolidColor;
-            camera.backgroundColor=C("2C484F");
-            camera.allowHDR=false;
-            UnityEngine.Rendering.Universal.UniversalAdditionalCameraData data=
-                camera.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
-            data.renderPostProcessing=false;
-            foreach(var o in new Object[]{rig,camera,rig.GetComponent<OVRManager>()})
-                PrefabUtility.RecordPrefabInstancePropertyModifications(o);
             player.palms=new Transform[2]; player.beams=new LineRenderer[2];
             var hands=Node(null,"04   |   Touch controllers",Vector3.zero);
             for(int i=0;i<2;i++)

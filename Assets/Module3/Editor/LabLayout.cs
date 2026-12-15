@@ -20,6 +20,7 @@ namespace VRTraining.Module3.EditorTools
             var r=Rect(parent,name,0,0,w,h);
             var canvas=r.gameObject.AddComponent<Canvas>();
             canvas.renderMode=RenderMode.WorldSpace;
+            if (visor) canvas.worldCamera=player.eye.GetComponent<Camera>();
             canvas.sortingOrder=visor?60:1;
             r.localScale=Vector3.one*unit;
             r.localPosition=pos;

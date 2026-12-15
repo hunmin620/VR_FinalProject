@@ -20,6 +20,7 @@ namespace VRTraining.Module3
         [SerializeField] Vector2 zLimits = new Vector2(-3.55f,.82f);
         [SerializeField] bool keyboardInEditor;
         public bool Desktop { get; private set; }
+        const float PreviewHeight = 1.62f;
         readonly bool[] held = new bool[2], gripHold = new bool[2];
         readonly bool[] tracking = new bool[2];
         Vector3 spawn;
@@ -31,24 +32,33 @@ namespace VRTraining.Module3
         Vector3 flat => Vector3.ProjectOnPlane(eye.forward,Vector3.up).normalized;
         TrainingPanel UI => game.ui;
 
-        void Awake()
-        {
 #if UNITY_EDITOR
-            Desktop = keyboardInEditor || !XRSettings.isDeviceActive;
-            if (Desktop)
-            {
-                // 기기가 없는 에디터에서도 같은 CenterEye 카메라를 사용한다.
-                foreach (MonoBehaviour b in rig.GetComponents<MonoBehaviour>()) b.enabled = false;
-                eye.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().allowXRRendering = false;
-            }
+        Vector3 headsetHud;
+        float headsetFov;
+        static bool DisplayReady => XRSettings.isDeviceActive || OVRManager.GetCurrentDisplaySubsystem()?.running == true;
 #endif
-        }
 
         public void Initialize()
         {
             spawn = rig.position;
-            if (Desktop) UI.hud.localPosition = new Vector3(0,.478f,.83f);
+#if UNITY_EDITOR
+            // XR 초기화가 늦어져도 리그와 카메라의 XR 출력을 유지한다.
+            Desktop = keyboardInEditor || !DisplayReady;
+            if (Desktop)
+            {
+                headsetHud = UI.hud.localPosition;
+                UI.hud.localPosition = new Vector3(0,.478f,.83f);
+                var camera = eye.GetComponent<Camera>();
+                headsetFov = camera.fieldOfView;
+                camera.fieldOfView = 68;
+            }
+#endif
+        }
+
+        void ShowControls()
+        {
             UI.guidance.text = Desktop ? "PC   F 접촉    1 차단    2 잡기    3 밀기    4 신고    G 놓기" :
+                align ? "헤드셋 위치 추적 대기 중   ·   바닥 높이를 확인하세요" :
                 "가상 훈련   /   트리거 선택   ·   그립 잡기   ·   B 낮추기";
         }
 
@@ -57,6 +67,7 @@ namespace VRTraining.Module3
             rig.SetPositionAndRotation(spawn,Quaternion.identity);
             low = false;
             align = !Desktop;
+            ShowControls();
             turnReady = true;
             pulling = -1;
             pointer = 1;
@@ -71,8 +82,8 @@ namespace VRTraining.Module3
             if (Desktop)
             {
                 pitch = 13;
-                eye.localPosition = Vector3.up * 1.62f;
-                eye.localRotation = Quaternion.Euler(pitch,0,0);
+                // CenterEyeAnchor의 포즈는 Meta SDK가 매 프레임 갱신한다.
+                space.SetLocalPositionAndRotation(Vector3.up * PreviewHeight, Quaternion.Euler(pitch,0,0));
                 manual = false;
             }
 #endif
@@ -93,17 +104,30 @@ namespace VRTraining.Module3
         {
             if (game.Switching) return;
 #if UNITY_EDITOR
-            if (Desktop) { EditorInput(); return; }
+            if (Desktop)
+            {
+                if (keyboardInEditor || !DisplayReady) { EditorInput(); return; }
+                Desktop = false;
+                space.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                eye.GetComponent<Camera>().fieldOfView = headsetFov;
+                UI.hud.localPosition = headsetHud;
+                Recenter();
+            }
 #endif
-            var left = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            var right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
             if (align)
             {
-                if (eye.position.y < .35f || !InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid) return;
+                // Floor Level 포즈가 오기 전에는 바닥 안에서 시작하지 않도록 한다.
+                // 임시 높이를 실제 추적으로 오인하지 않게 앵커의 로컬 좌표로 검사한다.
+                bool hasHeight = eye.localPosition.y >= .35f;
+                space.localPosition = hasHeight ? Vector3.zero : Vector3.up * PreviewHeight;
+                if (!hasHeight || !InputDevices.GetDeviceAtXRNode(XRNode.Head).isValid) return;
                 rig.RotateAround(eye.position,Vector3.up,Vector3.SignedAngle(flat,Vector3.forward,Vector3.up));
                 rig.position += Vector3.ProjectOnPlane(spawn-eye.position,Vector3.up);
                 align = false;
+                ShowControls();
             }
+            var left = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+            var right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
             if (!game.Done && game.State != Stage.Calling)
             {
                 if (left.TryGetFeatureValue(CommonUsages.primary2DAxis,out Vector2 move) && move.magnitude>.17f) Walk(move);
@@ -291,7 +315,7 @@ namespace VRTraining.Module3
                 Vector2 delta = m.delta.ReadValue()*.13f;
                 rig.Rotate(Vector3.up,delta.x);
                 pitch = Mathf.Clamp(pitch-delta.y,-75,80);
-                eye.localRotation=Quaternion.Euler(pitch,0,0);
+                space.localRotation=Quaternion.Euler(pitch,0,0);
             }
             if (m!=null && m.leftButton.wasPressedThisFrame && !manual)
             {

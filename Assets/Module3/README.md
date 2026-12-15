@@ -27,8 +27,16 @@
 - Game 뷰에 포커스를 두고 F로 가상 손 접촉, R로 다시하기를 시험합니다.
 - 1 → 2 → 3 → 4 순서로 조작합니다. 3번 뒤 전선이 완전히 이동하고 4단계가 표시될 때까지 기다립니다. G는 막대 반납입니다.
 - WASD로 이동하고 마우스 오른쪽 드래그로 시야를 조절합니다. 왼쪽 클릭으로 가까운 장비와 결과 버튼을 선택할 수 있습니다. 결과 화면의 R, N, L은 순서대로 재시도, 다음 재난, 로비입니다.
-- VR 장비가 감지되면 VR 모드가 우선합니다. 에디터에서 PC 모드를 강제하려면 Rescue director의 Training Player에서 Keyboard In Editor를 켠 뒤 재생합니다.
-- 재현용 테스트는 저장된 전용 씬의 Edit Mode에서 Tools > Module 3 > Run desktop Play Mode check를 실행합니다. 테스트가 끝나면 자동으로 정지합니다. Console에서 M3_TEST를 검색하세요. 캡처는 프로젝트의 Temp/Module3Review에 저장됩니다. 이 테스트는 헤드셋과 컨트롤러 하드웨어 입력을 검증하지 않습니다.
+- Play를 시작한 뒤 XR 디스플레이가 활성화돼도 VR 입력으로 전환합니다. PC 입력을 강제하려면 Rescue director의 Training Player에서 Keyboard In Editor를 켜세요. Quest Link와 시뮬레이터를 테스트할 때는 꺼 두세요.
+- 저장된 씬의 Edit Mode에서 Tools > Module 3 > Run desktop Play Mode check를 실행합니다. 리그와 UI 연결, 화면 5장의 명암 차이, 성공·실패·재시도·화면 전환을 검사하고 자동으로 정지합니다. Console에서 M3_TEST를 검색하세요. 캡처는 프로젝트의 Temp/Module3Review에 저장됩니다. 양안 출력과 실제 컨트롤러 입력은 별도로 확인해야 합니다.
+
+## Quest 화면 점검
+
+1. Android 테스트용 Build Profile의 Scene List에서 `Module3_ElectricShock`을 활성화합니다. 단독 진입을 확인하려면 테스트 프로필에서 이 씬을 첫 번째로 둡니다. 팀 통합 시에는 기존 로비 진입 순서를 유지합니다.
+2. Android의 XR Plug-in Management에서 시작 시 초기화, OpenXR, Meta XR 기능, Oculus Touch 프로필을 확인합니다. Player 설정에서 ARM64와 IL2CPP, 팀의 패키지 이름을 확인합니다.
+3. `Prefabs/[BuildingBlock] Camera Rig.prefab`에 SDK의 OVRCameraRig와 OVRManager가 포함돼 있습니다. 씬에 리그를 하나만 유지합니다. Floor Level을 사용하며 CenterEyeAnchor 카메라 한 대가 양안 출력을 담당합니다. 이 카메라에 Audio Listener와 HUD, 결과창, 화면 효과가 연결됩니다.
+4. 처음 실행할 때 실습실과 HUD가 양쪽 눈에 보이는지 확인합니다. 위치 추적 대기 안내가 계속되면 바닥 높이와 헤드셋 추적 상태를 확인하세요. 대기 중에는 임시 시점으로 표시되며 유효한 높이가 들어오면 입력이 시작됩니다.
+5. 헤드셋을 움직여 시야가 따라오는지, 양손 조준선·트리거·그립·재시도·로비 복귀가 동작하는지 확인합니다. 단독 진입과 로비를 통한 진입을 각각 시험하세요. 검은 화면이 재현되면 실행 방식(APK 또는 Link), 기기 모델, 빌드 버전과 앱 시작부터의 Android Logcat 또는 에디터 로그를 함께 기록하세요.
 
 ## 팀 병합
 
