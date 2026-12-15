@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/UnityJapanOffice/Scenes/NightB.unity
     guid: 6085043725c60594094703ba44e15e0b
+  - enabled: 1
+    path: Assets/Module3/Scenes/Module3_ElectricShock.unity
+    guid: e94352f3affb16247abb1a2ade550116
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7134ab78a910ed249a965142226ade2a, type: 2}
