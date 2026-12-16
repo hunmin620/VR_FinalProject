@@ -782,8 +782,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 90, y: -105}
-  m_SizeDelta: {x: 160, y: 40}
+  m_AnchoredPosition: {x: 0, y: -102.6}
+  m_SizeDelta: {x: 100, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &46236811
 MonoBehaviour:
@@ -807,9 +807,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
-    m_PressedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
-    m_SelectedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
+    m_HighlightedColor: {r: 0.47843137, g: 0.8784314, b: 1, a: 0.5882353}
+    m_PressedColor: {r: 0.21960784, g: 0.67058825, b: 0.8901961, a: 0.5882353}
+    m_SelectedColor: {r: 0.4784314, g: 0.87843144, b: 1, a: 0.5882353}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -854,7 +854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5882353, g: 0.7607843, b: 0.8745098, a: 1}
+  m_Color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8939,12 +8939,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Next
-
-'
+  m_text: "\uB2E4\uC74C \uC7AC\uB09C\uC73C\uB85C\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a1e50d055a8114f47b6a33de191eb35e, type: 2}
+  m_sharedMaterial: {fileID: -8258974393537151786, guid: a1e50d055a8114f47b6a33de191eb35e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8968,8 +8966,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 13
+  m_fontSizeBase: 13
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -11089,6 +11087,7 @@ RectTransform:
   - {fileID: 2134373266}
   - {fileID: 1857369719}
   - {fileID: 46236810}
+  - {fileID: 1087251343}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -14062,7 +14061,7 @@ MonoBehaviour:
   hideObjects:
   - {fileID: 1739471700}
   spawnDistance: 1
-  nextSceneName: Module3_ElectricShock
+  nextSceneName: Module2_Earthquake
 --- !u!114 &1051167131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14076,6 +14075,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EscapeStopwatch
   timerText: {fileID: 550728615}
+  endTimerPos: {fileID: 1087251343}
+  endFontSize: 20
   escapeCompleteUI: {fileID: 0}
   resultText: {fileID: 0}
 --- !u!1 &1055012902
@@ -14255,6 +14256,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1156887796722948874, guid: acbfeb26b5847054790bad6266d4ecd6, type: 3}
   m_PrefabInstance: {fileID: 449357471}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1087251342
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1087251343}
+  m_Layer: 5
+  m_Name: Text_Pos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1087251343
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087251342}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 866046669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 285, y: 100}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1093193317
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16916,12 +16952,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Retry
-
-'
+  m_text: "\uB2E4\uC2DC\uD558\uAE30"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ab29cd9a6a842470b91fe06424c7832f, type: 2}
+  m_sharedMaterial: {fileID: -8258974393537151786, guid: ab29cd9a6a842470b91fe06424c7832f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -16945,8 +16979,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -24766,8 +24800,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -90, y: -105}
-  m_SizeDelta: {x: 160, y: 40}
+  m_AnchoredPosition: {x: -120, y: -102.6}
+  m_SizeDelta: {x: 100, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1857369720
 MonoBehaviour:
@@ -24791,9 +24825,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
-    m_PressedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
-    m_SelectedColor: {r: 0.5882353, g: 0.7607844, b: 0.8745099, a: 0.5882353}
+    m_HighlightedColor: {r: 0.47843137, g: 0.8784314, b: 1, a: 0.5882353}
+    m_PressedColor: {r: 0.21960784, g: 0.67058825, b: 0.8901961, a: 0.5882353}
+    m_SelectedColor: {r: 0.4784314, g: 0.87843144, b: 1, a: 0.5882353}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -24838,7 +24872,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5882353, g: 0.7607843, b: 0.8745098, a: 1}
+  m_Color: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -28247,7 +28281,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1046d54587999b844bce6be53663f6b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 53d00a3ccbd9a734c880da166b4bd296, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

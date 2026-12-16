@@ -11175,7 +11175,7 @@ MonoBehaviour:
   checklistText: {fileID: 345633266}
   reasonText: {fileID: 887568020}
   timeText: {fileID: 1782211292}
-  nextSceneName: Lobby
+  nextSceneName: Module3_ElectricShock
 --- !u!1 &869952997
 GameObject:
   m_ObjectHideFlags: 0
